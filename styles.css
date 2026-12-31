@@ -689,3 +689,7 @@ footer {
   .page-hero::before, .page-hero::after,
   .cta-band::before, .cta-band::after { display: none; }
 }
+
+/* Demotext överst på varje sida */
+.demo-rad { margin: 0; padding: 8px 24px; text-align: center; font-size: 0.9375rem; line-height: 1.4; background: var(--text); color: var(--white); }
+.demo-rad a { color: inherit; text-decoration: underline; }

@@ -228,7 +228,7 @@ function initBookingForm() {
     if (allValid) {
       var namn = fields.namn.el.value.trim();
       if (successEl) {
-        successEl.textContent = 'Tack ' + namn + '! Din bokningsförfrågan är mottagen — vi bekräftar via e-post eller telefon inom kort.';
+        successEl.textContent = 'Tack ' + namn + '! Formuläret är rätt ifyllt. Det här är en demo, så ingen tid är bokad och inget har skickats.';
         successEl.classList.add('show');
       }
       form.reset();
