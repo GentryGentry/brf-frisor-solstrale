@@ -1,11 +1,10 @@
 # Salong Solstråle
 
 Exempelwebbplats med en påhittad salong, demo2.danielssongentry.se. Ren HTML, CSS och JavaScript utan byggsteg.
-GitHub Pages publicerar `main` direkt, så arbeta i en gren.
+**Push till `main` publicerar direkt.** Arbeta i en gren.
 
-- `script.js`: priser, tider, öppettider och frisyrväljaren. Ändra priser här **och** i `tjanster.html` och `index.html`.
-- `film.js`: skrollfilmen på startsidan. Rutorna ligger i `film/` (d = dator, m = mobil).
-- `boka.js`: bokningen. Visar bara tider som hinner bli klara före stängning. Inget skickas.
-- `styles.css`: bakgrunden följer hårfärgen genom `data-nyans` på `<html>`.
-- `verktyg/3d/`: skripten som skapade håret (Blender som Python-paket, `pip install bpy scipy scikit-image`).
-  `har.py` är generatorn, `film.py` filmen, `bilder.py` alla 72 frisyrer, `prov.py` färgkartan och `koda.py` packar till sajten.
+- `index.html`: hela sajten. `tjanster.html`, `om.html`, `kontakt.html` och `boka.html` skickar bara vidare gamla länkar.
+- `script.js`: behandlingar, priser, frisörer och öppettider står överst. Lediga tider är påhittade och inget skickas.
+- Klippets längd: de två tiderna i funktionen `klipp` (290 + 1090 ms, tillsammans 1,4 sekunder).
+- `verktyg/sax.py` ritar saxen i Blender.
+- Höj `?v=` i `index.html` när `styles.css` eller `script.js` ändras.

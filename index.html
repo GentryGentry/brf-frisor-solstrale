@@ -1,81 +1,27 @@
 <!DOCTYPE html>
-<html lang="sv" data-nyans="kastanj">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Salong Solstråle, frisör i Stockholm</title>
-<meta name="description" content="Välj längd, form och färg och se frisyren innan du bokar. Salong Solstråle på Demogatan i Stockholm.">
-<link rel="canonical" href="https://demo2.danielssongentry.se/">
-<meta property="og:title" content="Salong Solstråle, frisör i Stockholm">
-<meta property="og:description" content="Välj längd, form och färg och se frisyren innan du bokar. Salong Solstråle på Demogatan i Stockholm.">
-<meta property="og:image" content="https://demo2.danielssongentry.se/bilder/dela.jpg">
-<meta property="og:locale" content="sv_SE">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="typsnitt/hedvig-letters-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=2">
-<script src="script.js?v=2" defer></script>
-<script src="film.js?v=2" defer></script>
-</head>
-<body class="hem">
-<a class="hoppa" href="#innehall">Hoppa till innehållet</a>
-<header class="topp">
-  <p class="demo-rad">Exempelwebbplats med en påhittad salong. <a href="https://danielssongentry.se">Byggd av Danielsson &amp; Gentry</a>.</p>
-  <div class="topp-rad">
-    <a class="namn" href="index.html">Salong Solstråle</a>
-    <nav aria-label="Huvudmeny"><ul><li><a href="tjanster.html">Priser</a></li><li><a href="om.html">Om oss</a></li><li><a href="kontakt.html">Hitta hit</a></li><li><a href="boka.html" class="knapp">Boka tid</a></li></ul></nav>
-  </div>
-</header>
-<main id="innehall">
-<section class="film" aria-label="Välj din frisyr">
-  <div class="scen">
-    <div class="figur">
-      <picture class="start"><source media="(max-width:760px)" srcset="film/start-m.avif"><img src="film/start.avif" width="800" height="960" alt="En person sedd bakifrån i frisörkappa, med långt kastanjebrunt hår." fetchpriority="high"></picture>
-      <canvas aria-hidden="true"></canvas>
-      <div class="frisyr"><img class="nu" src="bilder/frisyrer/axel-vagor-koppar.avif" width="960" height="1152" alt="" loading="lazy"></div>
-    </div>
-    <div class="text">
-      <div class="kap syns" data-fran="0" data-till=".11">
-        <h1>Salong Solstråle</h1>
-        <p>Frisör på Demogatan i Stockholm. <span class="skrolla">Skrolla, så börjar vi klippa.</span></p>
-        <p class="genvag"><a href="#valj">Välj din frisyr direkt</a></p>
-      </div>
-      <div class="kap" data-fran=".14" data-till=".38"><h2>Först saxen.</h2><p>Vi klipper när vi vet hur du vill ha det, inte innan.</p></div>
-      <div class="kap" data-fran=".41" data-till=".61"><h2>Sedan färgen.</h2><p>Blandad för ditt hår, från rot till topp.</p></div>
-      <div class="kap" data-fran=".64" data-till=".83"><h2>Och formen sist.</h2><p>Den ska hålla hemma också, inte bara ut genom dörren.</p></div>
-      <form class="kap valj" data-fran=".86" data-till="2" action="boka.html">
-        <h2>Nu är det din tur.</h2>
-        <fieldset class="val val-langd"><legend>Längd</legend><div><label><input type="radio" name="langd" value="kort"><span>Kort</span></label><label><input type="radio" name="langd" value="page"><span>Page</span></label><label><input type="radio" name="langd" value="axel" checked><span>Axel</span></label><label><input type="radio" name="langd" value="lang"><span>Långt</span></label></div></fieldset>
-        <fieldset class="val val-form"><legend>Form</legend><div><label><input type="radio" name="form" value="rakt"><span>Rakt</span></label><label><input type="radio" name="form" value="vagor" checked><span>Vågor</span></label><label><input type="radio" name="form" value="lockar"><span>Lockar</span></label></div></fieldset>
-        <fieldset class="val val-nyans"><legend>Färg</legend><div><label><input type="radio" name="nyans" value="svart"><span><i class="prick p-svart"></i><b>Svart</b></span></label><label><input type="radio" name="nyans" value="kastanj"><span><i class="prick p-kastanj"></i><b>Kastanj</b></span></label><label><input type="radio" name="nyans" value="koppar" checked><span><i class="prick p-koppar"></i><b>Koppar</b></span></label><label><input type="radio" name="nyans" value="blond"><span><i class="prick p-blond"></i><b>Blond</b></span></label><label><input type="radio" name="nyans" value="silver"><span><i class="prick p-silver"></i><b>Silver</b></span></label><label><input type="radio" name="nyans" value="balayage"><span><i class="prick p-balayage"></i><b>Balayage</b></span></label></div></fieldset>
-        <label class="kryss"><input type="checkbox" name="egen" value="1"><span>Jag har redan den färgen</span></label>
-        <div class="summa"><p aria-live="polite"><b class="pris">1 600 kr</b> <span class="tid">cirka 2 timmar 30 minuter</span></p><button class="knapp">Boka den här</button></div>
-      </form>
-    </div>
-  </div>
-  <div id="valj" class="mal"></div>
+<html lang="sv"><head><meta charset="utf-8"><title>Salong Solstråle, frisör i Stockholm</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Frisör på Demogatan 78 i Stockholm. Se lediga tider och priser och boka direkt.">
+<link rel="preload" href="typsnitt/rubrik.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#b0182b">
+<meta property="og:title" content="Salong Solstråle. Klipp ut din tid."><meta property="og:description" content="Exempelwebbplats för en påhittad frisörsalong."><meta property="og:image" content="https://demo2.danielssongentry.se/bilder/dela.jpg"><meta property="og:type" content="website">
+<link rel="stylesheet" href="styles.css?v=3"></head><body>
+<header><a class="namn" href="#topp">Salong Solstråle</a><nav aria-label="Huvudmeny"><a href="#priser">Priser</a><a href="#frisorer">Frisörer</a><a href="#hitta">Hitta hit</a></nav></header>
+<main id="topp">
+<section class="hero">
+  <div class="ord"><h1>Klipp <br class="bred">ut <br class="smal">din <br class="bred">tid</h1><p>Frisör på Demogatan 78 i Stockholm. Välj en ledig tid, så är stolen din.</p></div>
+  <form class="ark" id="ark" aria-label="Lediga tider">
+    <div class="val"><label>Vad ska vi göra?<select id="tjanst" name="tjanst"></select></label><label>Hos vem?<select id="vem" name="vem"><option value="">Valfri</option><option>Sara</option><option>Erik</option><option>Nour</option></select></label></div>
+    <div class="dagar" role="group" aria-label="Dag"></div>
+    <div class="kuponger" aria-live="polite"></div>
+    <button type="button" class="fler" hidden>Visa fler tider</button>
+  </form>
 </section>
-<section class="karta" aria-labelledby="karta-r">
-  <div class="karta-text"><h2 id="karta-r">Färgkartan</h2><p>Tryck på en färg för att prova den.</p></div>
-  <ul><li><a href="#valj" data-prova="svart"><img src="bilder/prov/svart.avif" width="420" height="700" alt="Hårprov i färgen svart" loading="lazy"><span>Svart</span></a></li><li><a href="#valj" data-prova="kastanj"><img src="bilder/prov/kastanj.avif" width="420" height="700" alt="Hårprov i färgen kastanj" loading="lazy"><span>Kastanj</span></a></li><li><a href="#valj" data-prova="koppar"><img src="bilder/prov/koppar.avif" width="420" height="700" alt="Hårprov i färgen koppar" loading="lazy"><span>Koppar</span></a></li><li><a href="#valj" data-prova="blond"><img src="bilder/prov/blond.avif" width="420" height="700" alt="Hårprov i färgen blond" loading="lazy"><span>Blond</span></a></li><li><a href="#valj" data-prova="silver"><img src="bilder/prov/silver.avif" width="420" height="700" alt="Hårprov i färgen silver" loading="lazy"><span>Silver</span></a></li><li><a href="#valj" data-prova="balayage"><img src="bilder/prov/balayage.avif" width="420" height="700" alt="Hårprov i färgen balayage" loading="lazy"><span>Balayage</span></a></li></ul>
-</section>
-<section class="block priser-kort">
-  <h2>Priset vet du innan du sätter dig.</h2>
-  <div>
-    <dl class="lista"><div><dt>Klippning, kort hår</dt><dd>450 kr</dd></div><div><dt>Klippning, page till långt</dt><dd>650 kr</dd></div><div><dt>Helfärgning</dt><dd>950 kr</dd></div><div><dt>Slingor eller balayage</dt><dd>1 450 kr</dd></div></dl>
-    <p>Konsultation, tvätt och styling ingår alltid. <a href="tjanster.html">Se hela prislistan</a></p>
-  </div>
-</section>
-<section class="block ljus"><h2>Tre frisörer, tre specialiteter.</h2><ul class="team"><li><h3>Sara Lindqvist</h3><p class="roll">Klippning och styling</p><p>Precisionsklippningar som växer ut fint. Sara börjar med att fråga hur mycket tid du lägger på håret en vanlig tisdag.</p><a href="boka.html?frisor=sara">Boka hos Sara</a></li><li><h3>Erik Malmberg</h3><p class="roll">Färg och balayage</p><p>Naturliga övergångar och modiga nyanser. Erik säger också ifrån när en färg inte blir bra på ditt hår.</p><a href="boka.html?frisor=erik">Boka hos Erik</a></li><li><h3>Nour Haidari</h3><p class="roll">Hårvård och behandlingar</p><p>Torrt, slitet eller kliande hårbotten. Nour hittar orsaken först och väljer behandlingen sedan.</p><a href="boka.html?frisor=nour">Boka hos Nour</a></li></ul></section>
-<section class="block slut"><h2 class="oppet">Demogatan 78, Stockholm</h2><p>Måndag till fredag 9–18, lördag 10–15. Söndagar är det stängt.</p><p class="rad"><a class="knapp" href="boka.html">Boka tid</a> <a href="kontakt.html">Hitta hit</a></p></section>
+<section class="priser" id="priser"><h2>Priser</h2><p>Tryck på en rad, så ser du lediga tider för just den.</p><div class="lista"></div></section>
+<section class="folk" id="frisorer"><h2>Tre saxar</h2><div class="tre"></div></section>
+<section class="hitta" id="hitta"><h2 class="lage">Hitta hit</h2><div><p>Demogatan 78<br>123 45 Stockholm</p><p><a href="tel:+46846500420">08-465 004 20</a><br><a href="mailto:hej@salongsolstrale.example">hej@salongsolstrale.example</a></p><p>Måndag till fredag 9 till 18<br>Lördag 10 till 15<br>Söndag stängt</p></div><small>Exempelwebbplats, <a href="https://danielssongentry.se">byggd av Danielsson &amp; Gentry</a>. Salongen, personerna, tiderna och priserna är påhittade, och inget du fyller i skickas.</small></section>
 </main>
-<footer class="fot">
-  <p class="fot-namn">Salong Solstråle</p>
-  <div class="fot-rad">
-    <p>Demogatan 78<br>123 45 Stockholm</p>
-    <p><a href="tel:+46846500420">08-465 004 20</a><br><a href="mailto:hej@salongsolstrale.example">hej@salongsolstrale.example</a></p>
-    <p>Måndag till fredag 9–18<br>Lördag 10–15, söndag stängt</p>
-    <p>En påhittad salong, byggd som exempel av <a href="https://danielssongentry.se">Danielsson &amp; Gentry</a>.</p>
-  </div>
-</footer>
-</body>
-</html>
+<div class="bord" aria-hidden="true"><div class="sax" aria-hidden="true"><div class="skugga"></div><img src="bilder/sax2.webp" alt="" width="504" height="1080"><img src="bilder/sax1.webp" alt="" width="504" height="1080"></div></div>
+<dialog aria-labelledby="dtid"><form id="boka" novalidate><div class="dtopp"><p id="ddag"></p><h2 id="dtid"></h2><p id="dvad"></p></div>
+<div class="falt"><label for="n">Namn</label><input id="n" name="name" autocomplete="name" aria-describedby="nf"><p class="fel" id="nf" role="alert"></p><label for="t">Telefon</label><input id="t" name="tel" type="tel" autocomplete="tel" aria-describedby="tf"><p class="fel" id="tf" role="alert"></p>
+<button class="boka">Boka tiden</button><button type="button" class="ater">Lägg tillbaka</button></div>
+<div class="klart" hidden tabindex="-1"><h3>Tiden är din</h3><p>Det här är en exempelsida, så inget har skickats. På en riktig sajt får du nu ett sms.</p><button type="button" class="boka stang">Stäng</button></div></form></dialog>
+<script src="script.js?v=3" defer></script></body></html>
