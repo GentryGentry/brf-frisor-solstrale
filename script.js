@@ -1,246 +1,80 @@
-// Salong Solstråle — delad script.js
+// Gemensamt för alla sidor: priser, öppettider och frisyrväljaren.
+const SALONG = {
+  langd: { kort: 'Kort', page: 'Page', axel: 'Axellångt', lang: 'Långt' },
+  form: { rakt: 'rakt', vagor: 'vågor', lockar: 'lockar' },
+  nyans: { svart: 'svart', kastanj: 'kastanj', koppar: 'koppar', blond: 'blond', silver: 'silver', balayage: 'balayage' },
+  // namn, pris i kronor, tid i minuter
+  tjanster: {
+    kort: ['Klippning, kort hår', 450, 30], lang: ['Klippning, page till långt', 650, 60], barn: ['Barn till och med 12 år', 300, 30], lugg: ['Luggtrim', 150, 30],
+    hel: ['Helfärgning', 950, 90], slingor: ['Slingor eller balayage', 1450, 120], ombre: ['Ombré', 1600, 150], toning: ['Toning', 500, 30],
+    kur: ['Djupvårdande hårkur', 400, 30], bindning: ['Bindningsbehandling', 550, 30], botten: ['Hårbottenvård', 450, 30], upp: ['Uppsättning', 600, 60],
+  },
+  fargning: { svart: ['hel'], kastanj: ['hel'], koppar: ['hel'], blond: ['slingor'], balayage: ['slingor'], silver: ['slingor', 'toning'] },
+  oppet: { 1: [540, 1080], 2: [540, 1080], 3: [540, 1080], 4: [540, 1080], 5: [540, 1080], 6: [600, 900] }, // minuter efter midnatt, söndag saknas
+  kr: (n) => n.toLocaleString('sv-SE').replace(/\s/g, '\u00a0') + '\u00a0kr',
+  tid: (m) => [m >= 60 && `${Math.floor(m / 60)} ${m < 120 ? 'timme' : 'timmar'}`, m % 60 && `${m % 60} minuter`].filter(Boolean).join(' '),
+  klocka: (m) => `${Math.floor(m / 60)}.${String(m % 60).padStart(2, '0')}`,
+  // Klockan i Stockholm, oavsett var besökaren sitter
+  nu() {
+    const d = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Stockholm', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts().map((p) => [p.type, +p.value]));
+    return { dag: new Date(Date.UTC(d.year, d.month - 1, d.day)), min: d.hour * 60 + d.minute };
+  },
+  rader(v) { return [v.langd === 'kort' ? 'kort' : 'lang', ...(v.egen ? [] : this.fargning[v.nyans])]; },
+  rakna(rader) { return rader.reduce((s, r) => [s[0] + this.tjanster[r][1], s[1] + this.tjanster[r][2]], [0, 0]); },
+  namn(v) { return `${this.langd[v.langd]}, ${this.form[v.form]}, ${this.nyans[v.nyans]}`; },
+  bild: (v) => `bilder/frisyrer/${v.langd}-${v.form}-${v.nyans}${matchMedia('(max-width:760px)').matches ? '-m' : ''}.avif`,
+  // ?langd=..&form=..&nyans=..&egen=1, bara värden som finns
+  las(q) {
+    const v = {}; for (const k of ['langd', 'form', 'nyans']) { const x = q.get(k); if (!x || !Object.hasOwn(this[k], x)) return null; v[k] = x; }
+    v.egen = q.get('egen') === '1'; return v;
+  },
+};
 
-document.addEventListener('DOMContentLoaded', function () {
-  initNav();
-  initFadeIn();
-  initBookingAvailability();
-  initBookingForm();
-});
-
-/* ---------- Booking availability picker ---------- */
-function initBookingAvailability() {
-  var dayPicker = document.getElementById('day-picker');
-  var timeGrid = document.getElementById('time-grid');
-  if (!dayPicker || !timeGrid) return;
-
-  var datumInput = document.getElementById('datum');
-  var tidInput = document.getElementById('tid');
-  var summary = document.getElementById('selected-summary');
-  var errorEl = document.getElementById('error-tid');
-
-  var weekdays = ['Sön', 'Mån', 'Tis', 'Ons', 'Tor', 'Fre', 'Lör'];
-  var months = ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december'];
-  var slots = ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00'];
-
-  function hash(str) {
-    var h = 0;
-    for (var i = 0; i < str.length; i++) { h = (h * 31 + str.charCodeAt(i)) >>> 0; }
-    return h;
-  }
-
-  function toKey(d) {
-    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-  }
-
-  function isBooked(dateKey, time) {
-    var h = hash(dateKey + time);
-    return h % 5 === 0 || h % 7 === 0;
-  }
-
-  var days = [];
-  var today = new Date();
-  today.setHours(0, 0, 0, 0);
-  for (var i = 0; i < 10; i++) {
-    var d = new Date(today);
-    d.setDate(today.getDate() + i);
-    if (d.getDay() !== 0) days.push(d);
-  }
-
-  var selectedDateKey = null;
-
-  function renderDays() {
-    dayPicker.innerHTML = '';
-    days.forEach(function (d, idx) {
-      var key = toKey(d);
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'day-chip';
-      btn.innerHTML = '<span class="day-name">' + weekdays[d.getDay()] + '</span><span class="day-num">' + d.getDate() + '</span>';
-      if (key === selectedDateKey) btn.classList.add('active');
-      btn.addEventListener('click', function () {
-        selectedDateKey = key;
-        datumInput.value = key;
-        tidInput.value = '';
-        renderDays();
-        renderSlots(d);
-        updateSummary();
-      });
-      dayPicker.appendChild(btn);
-    });
-  }
-
-  function renderSlots(d) {
-    timeGrid.innerHTML = '';
-    var key = toKey(d);
-    var isToday = key === toKey(today);
-    var nowHour = new Date().getHours();
-    slots.forEach(function (time) {
-      var hour = parseInt(time.split(':')[0], 10);
-      var booked = isBooked(key, time) || (isToday && hour <= nowHour);
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'time-slot' + (booked ? ' booked' : '');
-      btn.textContent = booked ? time + ' · Bokad' : time;
-      btn.disabled = booked;
-      if (!booked && tidInput.value === time && selectedDateKey === key) btn.classList.add('active');
-      if (!booked) {
-        btn.addEventListener('click', function () {
-          tidInput.value = time;
-          timeGrid.classList.remove('error');
-          if (errorEl) errorEl.textContent = '';
-          timeGrid.querySelectorAll('.time-slot').forEach(function (b) { b.classList.remove('active'); });
-          btn.classList.add('active');
-          updateSummary();
-        });
-      }
-      timeGrid.appendChild(btn);
-    });
-  }
-
-  function updateSummary() {
-    if (!summary) return;
-    if (selectedDateKey && tidInput.value) {
-      var d = new Date(selectedDateKey + 'T00:00:00');
-      summary.textContent = 'Vald tid: ' + weekdays[d.getDay()] + ' ' + d.getDate() + ' ' + months[d.getMonth()] + ', ' + tidInput.value + '.';
-      summary.classList.add('has-selection');
-    } else {
-      summary.textContent = 'Ingen tid vald ännu.';
-      summary.classList.remove('has-selection');
-    }
-  }
-
-  tidInput.value = '';
-  renderDays();
-  selectedDateKey = toKey(days[0]);
-  datumInput.value = selectedDateKey;
-  renderDays();
-  renderSlots(days[0]);
-  updateSummary();
+// Byter bild i .frisyr. Ett nytt byte mitt i ett gammalt börjar om från den senaste bilden.
+let bytNr = 0;
+async function bytFrisyr(ruta, v, satt) {
+  const nr = ++bytNr, ny = new Image(960, 1152);
+  ny.src = SALONG.bild(v); ny.alt = `Frisyr sedd bakifrån: ${SALONG.namn(v).toLowerCase()}.`;
+  try { await ny.decode(); } catch { if (nr === bytNr) ruta.dispatchEvent(new Event('bildfel')); return; }
+  if (nr !== bytNr) return;
+  const g = ruta.querySelector('.nu'); ruta.querySelectorAll('.gammal').forEach((x) => x.remove());
+  ruta.classList.remove('byter', 'tona'); ny.className = 'nu';
+  if (!satt) { g.replaceWith(ny); return; }
+  g.className = 'gammal'; g.alt = ''; ruta.append(ny);
+  void ruta.offsetWidth; ruta.style.setProperty('--hall', satt === 'nyans' ? 'to bottom' : 'to right');
+  ruta.classList.add(satt === 'form' ? 'tona' : 'byter');
+  ny.addEventListener('animationend', () => { if (nr === bytNr) { g.remove(); ruta.classList.remove('byter', 'tona'); } }, { once: true });
 }
 
-/* ---------- Navigation ---------- */
-function initNav() {
-  var navbar = document.querySelector('.navbar');
-  var toggle = document.querySelector('.nav-toggle');
-  var links = document.querySelector('.nav-links');
-
-  if (toggle && links) {
-    toggle.addEventListener('click', function () {
-      toggle.classList.toggle('open');
-      links.classList.toggle('open');
-    });
-    links.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', function () {
-        toggle.classList.remove('open');
-        links.classList.remove('open');
-      });
-    });
+(() => {
+  const valj = document.querySelector('.valj'); if (!valj) return;
+  const ruta = document.querySelector('.figur .frisyr'), film = document.querySelector('.film'), rot = document.documentElement;
+  const las = () => SALONG.las(new URLSearchParams(new FormData(valj)));
+  let forra = las();
+  function rakna(v) { const [kr, min] = SALONG.rakna(SALONG.rader(v)); valj.querySelector('.pris').textContent = SALONG.kr(kr); valj.querySelector('.tid').textContent = `cirka ${SALONG.tid(min)}`; }
+  function visa(satt) {
+    const v = las(); rakna(v);
+    if (satt) bytFrisyr(ruta, v, satt);
+    if (film.classList.contains('klar')) rot.dataset.nyans = v.nyans;
+    forra = v;
   }
+  // Startsidan kan öppnas med en vald frisyr i adressen, till exempel från bokningen
+  const fran = SALONG.las(new URLSearchParams(location.search));
+  if (fran) { for (const k of ['langd', 'form', 'nyans']) valj.elements[k].value = fran[k]; valj.elements.egen.checked = fran.egen; }
+  forra = las(); rakna(forra); bytFrisyr(ruta, forra);
+  valj.addEventListener('change', (e) => visa(e.target.name === 'egen' ? '' : e.target.name));
+  addEventListener('pageshow', (e) => { if (e.persisted) { rakna(las()); } });
+  const hamta = (e) => { const i = e.target.closest?.('.valj .val label')?.querySelector('input'); if (i) new Image().src = SALONG.bild({ ...las(), [i.name]: i.value }); };
+  valj.addEventListener('pointerover', hamta); valj.addEventListener('focusin', hamta);
+  document.querySelectorAll('[data-prova]').forEach((a) => a.addEventListener('click', () => { valj.elements.nyans.value = a.dataset.prova; visa('nyans'); }));
+})();
 
-  if (navbar) {
-    var onScroll = function () {
-      if (window.scrollY > 12) {
-        navbar.classList.add('scrolled');
-      } else {
-        navbar.classList.remove('scrolled');
-      }
-    };
-    window.addEventListener('scroll', onScroll);
-    onScroll();
-  }
-}
-
-/* ---------- Fade-in on scroll ---------- */
-function initFadeIn() {
-  var items = document.querySelectorAll('.fade-in');
-  if (!items.length) return;
-
-  if (!('IntersectionObserver' in window)) {
-    items.forEach(function (el) { el.classList.add('visible'); });
-    return;
-  }
-
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15 });
-
-  items.forEach(function (el) { observer.observe(el); });
-}
-
-/* ---------- Booking form validation ---------- */
-function initBookingForm() {
-  var form = document.getElementById('booking-form');
-  if (!form) return;
-
-  var fields = {
-    namn: { el: form.querySelector('#namn'), validate: function (v) { return v.trim().length >= 2; }, msg: 'Ange ditt fullständiga namn.' },
-    epost: { el: form.querySelector('#epost'), validate: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); }, msg: 'Ange en giltig e-postadress.' },
-    telefon: { el: form.querySelector('#telefon'), validate: function (v) { return /^[0-9+\s-]{7,15}$/.test(v.trim()); }, msg: 'Ange ett giltigt telefonnummer.' },
-    tjanst: { el: form.querySelector('#tjanst'), validate: function (v) { return v !== ''; }, msg: 'Välj en tjänst.' },
-    tid: { el: form.querySelector('#tid'), validate: function (v) { return v !== ''; }, msg: 'Välj en ledig tid i kalendern ovan.' }
-  };
-
-  Object.keys(fields).forEach(function (key) {
-    var f = fields[key];
-    if (!f.el) return;
-    f.el.addEventListener('blur', function () { validateField(key); });
-    f.el.addEventListener('input', function () { clearError(key); });
-  });
-
-  function validateField(key) {
-    var f = fields[key];
-    var value = f.el.value || '';
-    var valid = f.validate(value);
-    var errorEl = document.getElementById('error-' + key);
-    if (!valid) {
-      f.el.classList.add('error');
-      if (key === 'tid') { var tg = document.getElementById('time-grid'); if (tg) tg.classList.add('error'); }
-      if (errorEl) errorEl.textContent = f.msg;
-    } else {
-      clearError(key);
-    }
-    return valid;
-  }
-
-  function clearError(key) {
-    var f = fields[key];
-    f.el.classList.remove('error');
-    if (key === 'tid') { var tg = document.getElementById('time-grid'); if (tg) tg.classList.remove('error'); }
-    var errorEl = document.getElementById('error-' + key);
-    if (errorEl) errorEl.textContent = '';
-  }
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var allValid = true;
-    Object.keys(fields).forEach(function (key) {
-      if (!fields[key].el) return;
-      if (!validateField(key)) allValid = false;
-    });
-
-    var successEl = document.getElementById('form-success');
-
-    if (allValid) {
-      var namn = fields.namn.el.value.trim();
-      if (successEl) {
-        successEl.textContent = 'Tack ' + namn + '! Formuläret är rätt ifyllt. Det här är en demo, så ingen tid är bokad och inget har skickats.';
-        successEl.classList.add('show');
-      }
-      form.reset();
-      Object.keys(fields).forEach(function (key) { clearError(key); });
-      initBookingAvailability();
-      if (successEl) {
-        var rect = successEl.getBoundingClientRect();
-        var targetY = window.scrollY + rect.top - (window.innerHeight / 2) + (rect.height / 2);
-        window.scrollTo({ top: targetY, behavior: 'smooth' });
-      }
-    } else if (successEl) {
-      successEl.classList.remove('show');
-    }
-  });
-}
+(() => { // Öppet just nu?
+  const el = document.querySelector('.oppet'); if (!el) return;
+  const { dag, min } = SALONG.nu(), t = SALONG.oppet[dag.getUTCDay()], DAG = ['söndag', 'måndag', 'tisdag', 'onsdag', 'torsdag', 'fredag', 'lördag'];
+  let s;
+  if (t && min >= t[0] && min < t[1]) s = `Öppet nu, till ${SALONG.klocka(t[1])}.`;
+  else if (t && min < t[0]) s = `Öppnar i dag ${SALONG.klocka(t[0])}.`;
+  else { let d = (dag.getUTCDay() + 1) % 7, k = 1; while (!SALONG.oppet[d]) { d = (d + 1) % 7; k++; } s = `Stängt. Öppnar ${k === 1 ? 'i morgon' : 'på ' + DAG[d]} ${SALONG.klocka(SALONG.oppet[d][0])}.`; }
+  el.textContent = s;
+})();
